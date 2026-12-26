@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MJM Blox Fruits</title>
+<style>
+:root{--bg:#090812;--panel:#151321;--line:#302744;--purple:#a855f7;--text:#fff;--muted:#b9aecb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;background:#100e1a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.logo{font-weight:1000;font-size:22px}.logo span{color:#c4a2ff}.cartbtn,.cta{border:0;border-radius:10px;padding:11px 14px;color:white;font-weight:800;background:linear-gradient(90deg,#7c3aed,#a855f7);cursor:pointer}
+.hero{text-align:center;padding:38px 18px;background:radial-gradient(ellipse at top,#5425a5,#17102c 45%,#090812 85%)}
+.kicker{letter-spacing:4px;font-size:11px;color:#c4a2ff;font-weight:900}.hero h1{font-size:clamp(32px,9vw,50px);line-height:1.05;margin:16px 0;font-weight:1000}.hero h1 span{color:#c4a2ff}.hero p{color:#d0c5df;max-width:360px;margin:0 auto 20px}
+main{max-width:950px;margin:auto;padding:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.sectionhead h2{font-size:22px}.demo{font-size:11px;background:#2a1c43;color:#d9bfff;border-radius:20px;padding:5px 10px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#171421;color:white;font-size:16px;margin:8px 0 15px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.art{height:115px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#281449,#121122)}.cardbody{padding:13px}.tag{font-size:11px;background:#2a1c43;color:#d9bfff;border-radius:20px;padding:4px 9px}.card h3{font-size:15px;margin:10px 0 5px}.muted{font-size:12px;color:var(--muted)}.price{font-size:22px;font-weight:900;color:#d4b5ff;margin-top:10px}.add{width:100%;margin-top:12px}
+.cart{margin-top:28px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.cartrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0}.remove{border:0;background:none;color:#d6aaff;font-size:18px;cursor:pointer}.totalrow{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}
+footer{text-align:center;padding:25px;color:#81768f;font-size:11px;border-top:1px solid #211c2c}
+@media(min-width:600px){.hero{padding:55px 20px}.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="logo">MJM<span>.</span></div><div style="font-size:12px;color:#c4a2ff;font-weight:800">BLOX FRUITS</div><button class="cartbtn" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">🛒 <span id="count">0</span></button></header>
+<section class="hero"><div class="kicker">MJM GAMING STORE</div><h1>DOMINE OS<br><span>3 MARES</span></h1><p>Sua próxima aventura começa aqui. Confira o catálogo MJM.</p><button class="cta" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">VER CATÁLOGO ↓</button><div style="margin-top:22px;font-size:11px;color:#a69bb9">⚔️ UNIVERSO BLOX FRUITS ⚔️</div></section>
+<main><div class="sectionhead"><h2 id="catalog">CATÁLOGO <span style="color:#c4a2ff">MJM</span></h2><span class="demo">DEMO</span></div><input id="search" placeholder="🔎 Buscar contas..." oninput="renderProducts()"><div id="products" class="products"></div>
+<section class="cart" id="cart"><h2>🛒 Seu carrinho</h2><div id="cartitems" class="muted">Seu carrinho está vazio.</div><div class="totalrow"><strong>Total</strong><span class="price" id="total">R$ 0,00</span></div><button class="cta" style="width:100%;margin-top:15px" onclick="openCheckout()">FINALIZAR PEDIDO</button></section>
+<section id="checkout" class="cart" style="display:none;margin-top:18px">
+<h2>💠 Pagamento via Pix</h2>
+<p class="muted">Resumo do pedido: <strong id="pixamount" style="color:#d4b5ff">R$ 0,00</strong></p>
+<div style="display:grid;place-items:center;background:#fff;border-radius:14px;padding:16px;margin:15px auto;max-width:240px">
+<img alt="QR Code Pix" style="width:190px;height:190px;object-fit:contain" src="data:image/png;base64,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">
+</div>
+<p class="muted" style="text-align:center">QR Code Pix inserido. Este protótipo não verifica pagamentos.</p>
+<button class="cta" style="width:100%" onclick="simulatePayment()">SIMULAR PAGAMENTO (DEMO)</button>
+</section>
+<button id="chatbubble" aria-label="Abrir chat" onclick="toggleChat()" style="position:fixed;right:18px;bottom:18px;z-index:10;width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,#7c3aed,#a855f7);color:white;font-size:27px;box-shadow:0 8px 25px #0008;cursor:pointer">💬</button>
+<section id="chat" class="cart" style="display:none;position:fixed;right:18px;bottom:88px;z-index:9;width:min(340px,calc(100vw - 36px));max-height:70vh;overflow:auto;box-shadow:0 12px 35px #0009">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 Chat MJM</h2><button onclick="toggleChat()" style="border:0;background:transparent;color:#d6aaff;font-size:22px;cursor:pointer">✕</button></div>
+<div id="chatlog" style="background:#0d0b15;border-radius:12px;padding:12px;min-height:90px;margin:12px 0;font-size:13px;color:#cfc4df">MJM: Seu pedido está aguardando confirmação de pagamento.</div>
+<div style="font-size:12px;color:#a99bbd">Demonstração: não envia mensagens a um atendente real nem libera dados reais de conta.</div>
+<div style="margin-top:14px;padding:12px;border:1px dashed #4b3869;border-radius:12px">
+<strong style="color:#c4a2ff">Entrega demonstrativa (apenas placeholders)</strong>
+<div class="muted" style="margin-top:8px">Usuário: DEMO_USER</div>
+<div class="muted">Senha: DEMO_PASSWORD</div>
+</div>
+</section>
+</main>
+<footer><strong style="color:#c4a2ff">MJM BLOX FRUITS</strong><br>Loja demonstrativa independente. Não afiliada à Roblox.<br>Negociar contas pode contrariar os Termos de Uso da Roblox.</footer>
+<script>
+const products=[
+{id:1,name:"Conta Starter",level:"Nível 700",fruit:"Fruta Light",price:15,emoji:"🍎",tag:"STARTER"},
+{id:2,name:"Conta Intermediária",level:"Nível 1500",fruit:"Fruta Buddha",price:30,emoji:"🌟",tag:"POPULAR"},
+{id:3,name:"Conta Avançada",level:"Nível 2450",fruit:"Fruta Dragon",price:60,emoji:"🐉",tag:"AVANÇADA"},
+{id:4,name:"Conta Premium",level:"Nível máximo",fruit:"Frutas variadas",price:100,emoji:"👑",tag:"PREMIUM"}];
+let cart=[];
+function renderProducts(){let q=document.querySelector('#search').value.toLowerCase();document.querySelector('#products').innerHTML=products.filter(p=>(p.name+' '+p.level+' '+p.fruit).toLowerCase().includes(q)).map(p=>`<article class="card"><div class="art">${p.emoji}</div><div class="cardbody"><span class="tag">${p.tag}</span><h3>${p.name}</h3><div class="muted">${p.level}</div><div class="muted" style="color:#c4a2ff;margin-top:5px">${p.fruit}</div><div class="price">R$ ${p.price.toFixed(2).replace('.',',')}</div><button class="cta add" onclick="addCart(${p.id})">+ ADICIONAR</button></div></article>`).join('')}
+function addCart(id){cart.push(products.find(p=>p.id===id));renderCart()}
+function renderCart(){document.querySelector('#count').textContent=cart.length;document.querySelector('#cartitems').innerHTML=cart.length?cart.map((p,i)=>`<div class="cartrow">${p.emoji} ${p.name}<button class="remove" aria-label="Remover" onclick="cart.splice(${i},1);renderCart()">✕</button></div>`).join(''):'Seu carrinho está vazio.';document.querySelector('#total').textContent='R$ '+cart.reduce((s,p)=>s+p.price,0).toFixed(2).replace('.',',')}
+renderProducts();renderCart();
+
+
+function toggleChat(){
+ const el=document.querySelector('#chat');
+ el.style.display=(el.style.display==='block')?'none':'block';
+}
+
+function openCheckout(){
+ if(!cart.length){alert('Adicione uma conta ao carrinho primeiro.');return;}
+ document.querySelector('#pixamount').textContent=document.querySelector('#total').textContent;
+ document.querySelector('#checkout').style.display='block';
+ document.querySelector('#chat').style.display='block';
+ document.querySelector('#checkout').scrollIntoView({behavior:'smooth'});
+}
+function simulatePayment(){
+ document.querySelector('#chatlog').innerHTML='MJM: <strong style="color:#ffd166">Pagamento simulado para demonstração.</strong><br><br>MJM: Exemplo de tela de entrega exibido abaixo. Nenhuma transação real foi confirmada.';
+ alert('Simulação apenas. Nenhum Pix foi recebido e nenhuma conta foi entregue.');
+}
+
+</script></body></html>
